@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Labels 🌸</title>
+  <style>
+    body {margin:0;font-family:'Comic Sans MS',cursive;background:#ffeef6;color:#444;}
+    header {background:#fff0f8;padding:1rem;text-align:center;border-bottom:2px solid #ffd6ea;}
+    header h1 {margin:0;font-size:2rem;color:#ff5ca2;}
+    nav {display:flex;flex-wrap:wrap;justify-content:center;margin-top:0.5rem;gap:0.8rem;}
+    nav a {text-decoration:none;color:#ff5ca2;font-weight:bold;padding:0.5rem 1rem;background:#ffe6f3;
+           border-radius:12px;transition:0.2s;cursor:pointer;}
+    nav a:hover {background:#ffbadb;}
+    main {padding:1.5rem;max-width:1000px;margin:auto;}
+    h2 {color:#ff5ca2;margin-bottom:0.5rem;}
+    p {line-height:1.6;margin-bottom:1rem;}
+    .hidden {display:none;}
+    /* Product grid */
+    .products {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;}
+    .product {background:#fff;border-radius:16px;padding:1rem;box-shadow:0 4px 10px rgba(0,0,0,0.05);text-align:center;}
+    .product img {width:100%;border-radius:12px;margin-bottom:0.5rem;}
+    .btn {display:inline-block;margin-top:0.5rem;padding:0.5rem 1rem;border-radius:12px;
+          border:none;cursor:pointer;font-weight:bold;font-size:0.9rem;transition:0.2s;}
+    .btn-cart {background:#ffbadb;color:#fff;}
+    .btn-cart:hover {background:#ff5ca2;}
+    .btn-buy {background:#ff5ca2;color:#fff;}
+    .btn-buy:hover {background:#ff2473;}
+    form {display:flex;flex-direction:column;gap:0.8rem;margin-top:1rem;}
+    input,textarea {padding:0.6rem;border-radius:10px;border:1px solid #ffbadb;font-size:1rem;width:100%;}
+    button {background:#ff5ca2;color:#fff;border:none;border-radius:12px;padding:0.7rem 1rem;font-weight:bold;cursor:pointer;}
+    button:hover {background:#ff2473;}
+    footer {margin-top:2rem;text-align:center;padding:1rem;background:#fff0f8;color:#555;font-size:0.9rem;}
+    #sellerPortal {background:#fff;border-radius:16px;padding:1rem;margin-top:2rem;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+    #sellerPortal h2 {color:#c71585;}
+    @media (max-width:600px){nav {flex-direction:column;}}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌸 Happy Labels 🌸</h1>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('products')">Products</a>
+    <a onclick="showPage('account')">My Account</a>
+    <a onclick="showPage('contact')">Contact</a>
+    <a onclick="showPage('feedback')">Feedback</a>
+    <a onclick="showPage('cart')">🛒 Cart</a>
+    <a onclick="showSeller()">Seller</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Home -->
+  <section id="home">
+    <h2>Welcome to Happy Labels 🩷</h2>
+    <p>
+      🩷Welcome to Happy Labels, your personal digital shop for all things cute and creative! 
+      I design and sell adorable digital stickers, labels, posters, and templates that make your projects, planners, and spaces extra special. 
+      Every product is carefully crafted with love and attention to detail, so you get designs that are not only beautiful but also fun and usable. 
+      Whether you’re decorating your planner, creating gifts, or adding charm to your personal or business projects, Happy Labels has something to brighten your day. 
+      Run entirely by me, every item in my shop is made with care to bring a little happiness and creativity into your life. 
+      Explore my collection and start adding cute, colorful touches to your world today!🩷
+    </p>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="hidden">
+    <h2>Our Products 🌸</h2>
+    <div class="products" id="productList"></div>
+    <p>➕ Want to add your product? Use the Seller section 🌷</p>
+  </section>
+
+  <!-- Cart -->
+  <section id="cart" class="hidden">
+    <h2>Your Cart 🛍️</h2>
+    <ul id="cartItems"></ul>
+    <button onclick="confirmOrder()">Proceed to Confirm Order</button>
+  </section>
+
+  <!-- Confirm Order -->
+  <section id="confirm" class="hidden">
+    <h2>Confirm Your Order 💖</h2>
+    <p>Please pay via <b>Google Pay</b> at: <b>sdeepali2008mds@okhdfcbank</b></p>
+    <form onsubmit="thankCustomer(event)">
+      <input type="email" id="customerEmail" placeholder="Enter your email for download link" required>
+      <button type="submit">Confirm & Get Link</button>
+    </form>
+  </section>
+
+  <!-- My Account -->
+  <section id="account" class="hidden">
+    <h2>Create Your Account 🌼</h2>
+    <form>
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <button type="submit">Create Account</button>
+    </form>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="hidden">
+    <h2>Let’s Connect! 🌸</h2>
+    <p>You can reach out anytime via email at <b>thehappylabels@gmail.com</b>.  
+      We’re also super active on social media, so feel free to follow, message, or tag us—we love connecting with our amazing community! ✨
+    </p>
+    <ul>
+      <li>🌸 Instagram: <a href="https://www.instagram.com/happylabels.official">happylabels.official</a></li>
+      <li>🌸 YouTube: <a href="https://www.youtube.com/@HappyLabels2025">HappyLabels2025</a></li>
+      <li>🌸 Pinterest: <a href="https://pin.it/5pzUYLaqe">Happy Labels Pinterest</a></li>
+      <li>🌸 Threads: <a href="https://www.threads.com/@happylabels.official">happylabels.official</a></li>
+    </ul>
+  </section>
+
+  <!-- Feedback -->
+  <section id="feedback" class="hidden">
+    <h2>Share Your Feedback 💌</h2>
+    <form>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your thoughts..."></textarea>
+      <button type="submit">Send Feedback</button>
+    </form>
+  </section>
+
+  <!-- Seller Portal -->
+  <section id="sellerPortal" class="hidden">
+    <h2>🌼 Seller Dashboard</h2>
+    <p>Only sellers can access this. Enter password to unlock:</p>
+    <input type="password" id="sellerPass" placeholder="Enter password">
+    <button onclick="unlockSeller()">Unlock</button>
+    
+    <div id="sellerContent" style="display:none;margin-top:1rem;">
+      <form onsubmit="addProduct(event)">
+        <input type="text" id="pname" placeholder="Product Name" required>
+        <textarea id="pdesc" placeholder="Product Description" required></textarea>
+        <input type="number" id="pprice" placeholder="Price in ₹" required>
+        <input type="text" id="plink" placeholder="Permanent Download Link" required>
+        <input type="file" id="pimage" accept="image/*" required>
+        <button type="submit">Add Product</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>🌸 Enjoy your shopping! 🌸<br>© 2025 Happy Labels | For India Only (INR ₹)</p>
+</footer>
+
+<script>
+  let cart = [];
+  const pages = ['home','products','account','contact','feedback','cart','confirm','sellerPortal'];
+
+  function showPage(pageId){
+    pages.forEach(id=>{
+      document.getElementById(id).classList.add('hidden');
+    });
+    document.getElementById(pageId).classList.remove('hidden');
+  }
+
+  function addToCart(product) {
+    cart.push(product);
+    alert(product + " added to cart!");
+    showCart();
+    showPage('cart');
+  }
+
+  function showCart() {
+    let cartItems = document.getElementById("cartItems");
+    cartItems.innerHTML = "";
+    cart.forEach(item => {
+      let li = document.createElement("li");
+      li.textContent = item;
+      cartItems.appendChild(li);
+    });
+  }
+
+  function buyNow(product) {
+    cart = [product];
+    showPage('confirm');
+  }
+
+  function confirmOrder() {
+    showPage('confirm');
+  }
+
+  function thankCustomer(e) {
+    e.preventDefault();
+    let email = document.getElementById("customerEmail").value;
+    alert("💖 Thank you for your purchase! Your download link will be sent to " + email);
+  }
+
+  // Seller Access
+  const sellerPassword = "HappyLabels123"; // easy password
+  function showSeller() {
+    pages.forEach(id=>{
+      document.getElementById(id).classList.add('hidden');
+    });
+    document.getElementById('sellerPortal').classList.remove('hidden');
+    document.getElementById('sellerContent').style.display = 'none';
+    document.getElementById('sellerPass').value = '';
+  }
+
+  function unlockSeller() {
+    const entered = document.getElementById("sellerPass").value;
+    if (entered === sellerPassword) {
+      document.getElementById("sellerContent").style.display = "block";
+      alert("✅ Seller Dashboard unlocked!");
+    } else {
+      alert("❌ Wrong password!");
+    }
+  }
+
+  function addProduct(e) {
+    e.preventDefault();
+    let name = document.getElementById("pname").value;
+    let desc = document.getElementById("pdesc").value;
+    let price = document.getElementById("pprice").value;
+    let link = document.getElementById("plink").value;
+    let file = document.getElementById("pimage").files[0];
+    let reader = new FileReader();
+    reader.onload = function(event) {
+      let imgURL = event.target.result;
+      let productHTML = `
+        <div class="product">
+          <img src="${imgURL}" alt="${name}">
+          <h3>${name} - ₹${price}</h3>
+          <p>${desc}</p>
+          <a href="${link}" target="_blank">Permanent Link</a><br>
+          <button class="btn btn-cart" onclick="addToCart('${name}')">Add to Cart</button>
+          <button class="btn btn-buy" onclick="buyNow('${name}')">Buy Now</button>
+        </div>
+      `;
+      document.getElementById("productList").innerHTML += productHTML;
+      alert("✅ Product added successfully!");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Show Home by default
+  showPage('home');
+</script>
+
+</body>
+</html>
